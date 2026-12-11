@@ -95,7 +95,6 @@ export const eventoSchema = z.object({
   numAtletasMujeres: z.number().int().min(0, "Numero de atletas mujeres invalido"),
   formasParticipacion: z
     .array(formaParticipacionSchema)
-    .max(3, "Máximo 3 tipos de participación")
     .optional(),
 }).superRefine((values, ctx) => {
   const hasInicio = Boolean(values.fechaInicio && values.fechaInicio.trim());

@@ -68,8 +68,6 @@ export default function EventoForm({
     onUpdated,
   });
 
-  const canAddFormaParticipacion = formasParticipacionFields.length < 3;
-
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
@@ -532,21 +530,19 @@ export default function EventoForm({
           />
         ))}
 
-        {canAddFormaParticipacion && (
-          <div className="flex flex-wrap gap-2">
-            {TIPO_AVAL_OPTIONS.map((option) => (
-              <button
-                key={option.value}
-                type="button"
-                onClick={() => addFormaParticipacion(option.value)}
-                className="flex items-center gap-2 rounded-lg border border-dashed border-gray-300 px-3 py-2 text-sm font-medium text-violet-600 hover:border-violet-400 hover:text-violet-700 dark:border-gray-700 dark:text-violet-400 dark:hover:text-violet-300"
-              >
-                <Plus className="h-4 w-4" />
-                Agregar {option.label}
-              </button>
-            ))}
-          </div>
-        )}
+        <div className="flex flex-wrap gap-2">
+          {TIPO_AVAL_OPTIONS.map((option) => (
+            <button
+              key={option.value}
+              type="button"
+              onClick={() => addFormaParticipacion(option.value)}
+              className="flex items-center gap-2 rounded-lg border border-dashed border-gray-300 px-3 py-2 text-sm font-medium text-violet-600 hover:border-violet-400 hover:text-violet-700 dark:border-gray-700 dark:text-violet-400 dark:hover:text-violet-300"
+            >
+              <Plus className="h-4 w-4" />
+              Agregar {option.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Seccion: Archivo */}
